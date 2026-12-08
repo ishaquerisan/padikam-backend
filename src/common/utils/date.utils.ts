@@ -19,6 +19,37 @@ export function getLocalizedDateString(timeZone: string = DEFAULT_TIMEZONE, date
 }
 
 /**
+ * Returns current local time (HH:mm in 24-hour format) according to the user's timezone.
+ */
+export function getLocalizedTimeString(timeZone: string = DEFAULT_TIMEZONE, date: Date = new Date()): string {
+  try {
+    const formatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone: timeZone || DEFAULT_TIMEZONE,
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    });
+    const parts = formatter.formatToParts(date);
+    const hour = parts.find((p) => p.type === 'hour')?.value ?? '00';
+    const minute = parts.find((p) => p.type === 'minute')?.value ?? '00';
+    return `${hour.padStart(2, '0')}:${minute.padStart(2, '0')}`;
+  } catch {
+    const utcHours = String(date.getUTCHours()).padStart(2, '0');
+    const utcMinutes = String(date.getUTCMinutes()).padStart(2, '0');
+    return `${utcHours}:${utcMinutes}`;
+  }
+}
+
+/**
+ * Converts an HH:mm string to minutes since midnight (0..1439).
+ */
+export function timeStringToMinutes(timeStr: string): number {
+  const [h, m] = (timeStr || '18:00').split(':').map((n) => parseInt(n, 10));
+  if (Number.isNaN(h) || Number.isNaN(m)) return 18 * 60;
+  return h * 60 + m;
+}
+
+/**
  * Returns yesterday's calendar date (YYYY-MM-DD) according to the user's timezone.
  */
 export function getYesterdayDateString(timeZone: string = DEFAULT_TIMEZONE, fromDate?: Date): string {

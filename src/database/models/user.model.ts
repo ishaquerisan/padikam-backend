@@ -6,6 +6,7 @@ import { UserSentenceProgress } from './user-sentence-progress.model';
 import { QuizAttempt } from './quiz-attempt.model';
 import { Favorite } from './favorite.model';
 import { ActivityLog } from './activity-log.model';
+import { PushSubscription } from './push-subscription.model';
 
 export enum UserRole {
   USER = 'USER',
@@ -115,4 +116,7 @@ export class User extends Model {
 
   @HasMany(() => ActivityLog, { onDelete: 'CASCADE' })
   activityLogs: ActivityLog[];
+
+  @HasMany(() => PushSubscription, { onDelete: 'CASCADE' })
+  pushSubscriptions: PushSubscription[];
 }

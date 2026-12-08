@@ -55,6 +55,19 @@ export class UserSettings extends Model {
   })
   notifications_enabled: boolean;
 
+  @Column({
+    type: DataType.STRING(5),
+    allowNull: false,
+    defaultValue: '18:00',
+  })
+  reminder_time: string; // HH:mm in 24-hour format (default 18:00 = 6:00 PM)
+
+  @Column({
+    type: DataType.DATEONLY,
+    allowNull: true,
+  })
+  last_reminder_sent_date: string | null; // YYYY-MM-DD in user's timezone
+
   @BelongsTo(() => User)
   user: User;
 }

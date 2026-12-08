@@ -21,6 +21,24 @@ export class UserSettingsService implements OnModuleInit {
     } catch {
       // Column already exists or table not ready, safely ignore
     }
+
+    try {
+      await this.userSettingsModel.sequelize?.query(`
+        ALTER TABLE user_settings 
+        ADD COLUMN reminder_time VARCHAR(5) NOT NULL DEFAULT '18:00';
+      `);
+    } catch {
+      // Column already exists or table not ready, safely ignore
+    }
+
+    try {
+      await this.userSettingsModel.sequelize?.query(`
+        ALTER TABLE user_settings 
+        ADD COLUMN last_reminder_sent_date DATE NULL;
+      `);
+    } catch {
+      // Column already exists or table not ready, safely ignore
+    }
   }
 
   async getSettings(userId: number): Promise<UserSettings> {
@@ -40,9 +58,15 @@ export class UserSettingsService implements OnModuleInit {
         difficulty_level: userDiff,
         timezone: 'Asia/Kolkata',
         notifications_enabled: true,
+        reminder_time: '18:00',
       });
-    } else if (!settings.difficulty_level) {
-      settings.difficulty_level = userDiff;
+    } else if (!settings.difficulty_level || !settings.reminder_time) {
+      if (!settings.difficulty_level) {
+        settings.difficulty_level = userDiff;
+      }
+      if (!settings.reminder_time) {
+        settings.reminder_time = '18:00';
+      }
       await settings.save();
     }
     return settings;
@@ -69,6 +93,9 @@ export class UserSettingsService implements OnModuleInit {
     }
     if (dto.notifications_enabled !== undefined) {
       settings.notifications_enabled = dto.notifications_enabled;
+    }
+    if (dto.reminder_time !== undefined) {
+      settings.reminder_time = dto.reminder_time;
     }
     await settings.save();
     return this.getSettings(userId);

@@ -10,6 +10,7 @@ import { QuizAttempt } from './quiz-attempt.model';
 import { QuizAnswer } from './quiz-answer.model';
 import { Favorite } from './favorite.model';
 import { ActivityLog } from './activity-log.model';
+import { PushSubscription } from './push-subscription.model';
 
 export {
   User,
@@ -24,6 +25,7 @@ export {
   QuizAnswer,
   Favorite,
   ActivityLog,
+  PushSubscription,
 };
 
 export const databaseModels = [
@@ -39,4 +41,5 @@ export const databaseModels = [
   QuizAnswer,
   Favorite,
   ActivityLog,
+  PushSubscription,
 ];

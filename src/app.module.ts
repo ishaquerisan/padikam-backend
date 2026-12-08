@@ -20,6 +20,7 @@ import { ActivityModule } from './modules/activity/activity.module';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { SentencesModule } from './modules/sentences/sentences.module';
 import { AdminModule } from './modules/admin/admin.module';
+import { NotificationsModule } from './modules/notifications/notifications.module';
 import { HealthModule } from './health/health.module';
 
 @Module({
@@ -43,6 +44,7 @@ import { HealthModule } from './health/health.module';
     DashboardModule,
     SentencesModule,
     AdminModule,
+    NotificationsModule,
     HealthModule,
   ],
   providers: [

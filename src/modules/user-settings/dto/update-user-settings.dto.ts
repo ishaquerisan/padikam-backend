@@ -1,4 +1,4 @@
-import { IsIn, IsOptional, IsString, IsBoolean, IsEnum } from 'class-validator';
+import { IsIn, IsOptional, IsString, IsBoolean, IsEnum, Matches } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { SentenceDifficulty } from '../../../database/models/sentence.model';
 
@@ -22,4 +22,10 @@ export class UpdateUserSettingsDto {
   @IsOptional()
   @IsBoolean()
   notifications_enabled?: boolean;
+
+  @ApiProperty({ example: '18:00', description: 'Daily reminder time in HH:mm (24h) format', required: false })
+  @IsOptional()
+  @IsString()
+  @Matches(/^([01]\d|2[0-3]):([0-5]\d)$/, { message: 'Reminder time must be in HH:mm format (e.g., 18:00)' })
+  reminder_time?: string;
 }
